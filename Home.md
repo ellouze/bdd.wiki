@@ -5,7 +5,7 @@ Welcome to the bdd wiki!
         plugin = {"pretty", "html:target/cucumber", "json:target/cucumber/cucumber.json"},
         features = {"classpath:com/bnpparibas/sit/risk/wadoop/"},
         glue = {
-                "com.bnpparibas.sit.risk.wadoop.application",
+                "risk.wadoop.application",
                 "cucumber.api.spring", "cucumber.runtime.java.spring"
         }
 )
@@ -63,11 +63,7 @@ public class UsersFactorySteps {
     public void user_with_wadoop_reader_profile(){
         List<Right> rightsWadoopReader = Arrays.asList(new Right(RightsEnum.EXPORT_EXCEL),
                 new Right(RightsEnum.OBTAIN_REGIONAL_LIST),
-                new Right(RightsEnum.OBTAIN_LOCAL_LIST),
-                new Right(RightsEnum.OBTAIN_INDIVIDUAL_NOTE),
-                new Right(RightsEnum.SEARCH_ALL_COMMITTEE),
-                new Right(RightsEnum.SEARCH_REGIONAL_COMMITTEE),
-                new Right(RightsEnum.SEARCH_LOCAL_COMMITTEE),
+      
                 new Right(RightsEnum.SEARCH_COMMITTEE)
         );
         createUserByProfile("WaDoop Reader",rightsWadoopReader);
@@ -80,13 +76,6 @@ public class UsersFactorySteps {
         List<String> profileEnabled = asList("Wadoop Analyst",
                 "WaDoop Analyst and Local organizer",
                 "WaDoop Approver RM",
-                "WaDoop Approver VPG",
-                "WaDoop Approver Delegation Holder",
-                "WaDoop Central Administrator",
-                "WaDoop Regional Organizer",
-                "WaDoop GM Organizer",
-                "WaDoop Local Organizer",
-                "WaDoop GM Organizer",
                 "WaDoop Analyst");
         profileEnabled.forEach(item -> createUserWithProfile(item));
         List<String> profileDisabled = asList(
@@ -134,20 +123,7 @@ Feature: Freeze the list of files of a committee
       | profile                             |
       | "WaDoop Reader"                     |
 
-package com.bnpparibas.sit.risk.wadoop.application.committee;
 
-import com.bnpparibas.sit.risk.wadoop.application.SharedContext;
-import com.bnpparibas.sit.risk.wadoop.domain.committee.Committee;
-import com.bnpparibas.sit.risk.wadoop.domain.committee.CommitteeRepository;
-import com.bnpparibas.sit.risk.wadoop.domain.committee.FilesCommitteeStatus;
-import com.bnpparibas.sit.risk.wadoop.domain.committee.WadoopUserInMemoryRepository;
-import com.bnpparibas.sit.risk.wadoop.domain.validation.WadoopException;
-import cucumber.api.java.en.Then;
-import cucumber.api.java.en.When;
-import org.assertj.core.api.SoftAssertions;
-import org.springframework.beans.factory.annotation.Autowired;
-
-import java.util.Optional;
 
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.doReturn;
